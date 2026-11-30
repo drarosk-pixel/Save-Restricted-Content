@@ -4,6 +4,18 @@ A customized and reorganized Telegram bot for saving/retrieving Telegram content
 
 ---
 
+## Quiz Group Cloner
+
+The dedicated `quiz_cloner/app.py` worker copies a supergroup’s visible history into a new private group or an existing destination you administer. It forwards quizzes as native Telegram polls, keeps forum topics and albums together, and repairs internal links in index posts using the destination message IDs confirmed by Telegram. The final pass reads the edited indexes back and restores their pins.
+
+Set `CLONE_API_ID`, `CLONE_API_HASH`, `CLONE_BOT_TOKEN`, `CLONE_OWNER_ID` and a persistent private `CLONE_STATE_DIR` in the hosting environment. Install `quiz_cloner/requirements.txt` and start `python3 quiz_cloner/app.py run`.
+
+1. Open the dedicated bot and send `/login`. Choose **Scan QR with Telegram** or **Phone and code · private terminal**. For phone login, run `python3 quiz_cloner/app.py login-phone` in the host’s private interactive terminal with the same environment, enter your Telegram number and code there, then select **Check login** in the bot. An account with two-step verification can enter its password at the private terminal prompt.
+2. Send `/clone`, provide a source group link, choose **Create a new group** or supply an existing destination, then select **Start clone**.
+3. Use `/status` for counts, verification results and the destination link. Use `/report` for individual source IDs and exceptions. After a restart, `/resume` continues a saved job. If a delivery was interrupted before Telegram confirmed its IDs, the bot prompts for reconciliation first.
+
+Telegram content protection and forwarding restrictions apply. A deleted quiz target cannot be mapped, and links inside native poll questions cannot be edited. The report identifies these cases. Index URL buttons that need new targets become clickable text with the same labels.
+
 ## BeastX
 
 This distribution has been reorganized into a simpler structure and branded as **BeastX**.
